@@ -91,7 +91,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         {/* Main Textarea Container Box */}
         <div
           className={cn(
-            "relative group flex flex-col w-full min-h-[250px]  md:min-h-[100px]  rounded-lg border border-border-custom bg-background-dark transition-all duration-300 hover:border-white/20 focus-within:ring-1 focus-within:ring-white/20 overflow-hidden",
+            "relative group flex flex-col w-full min-h-[280px]  md:min-h-[100px]  rounded-lg border border-border-custom bg-background-dark transition-all duration-300 hover:border-white/20 focus-within:ring-1 focus-within:ring-white/20 overflow-hidden",
             className
           )}
         >
