@@ -15,6 +15,8 @@ export type ProjectItem = {
   problem: string[];
   solution: string[];
   techStack: Record<string, string[]>;
+  /** Present only after owner validation of the shared project facts. */
+  structuredData?: { category?: string };
 };
 
 export const PROJECTS: ProjectItem[] = [
@@ -22,11 +24,12 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 1,
     name: "QueryCraft",
+    structuredData: { category: "Database tools" },
     tags: [
       "SQL", "NL-to-SQL", "SQL-Workspace", "Schema-Aware", "Data-Analysis", "Database-Tools", "Enterprise "
     ],
     description:
-      "SQL workspace for developers and analysts who want accurate, schema-aware queries against their real databases.",
+      "Browser-based SQL workspace for developers and analysts to ask questions in plain English and query connected MySQL databases or uploaded SQLite, SQL and CSV data.",
     href: "https://querycraft-ai.vercel.app/",
     imageFolder: "QueryCraft1",
     previewImage: "IMG1.png",
@@ -41,10 +44,10 @@ export const PROJECTS: ProjectItem[] = [
       "There’s no single place where you can safely go from “question in English” to “trusted SQL on my real database” with full visibility."
     ],
     solution: [
-      "QueryCraft is a browser‑based SQL workspace that connects directly to your Postgres/MySQL and local CSV/SQLite data.",
-      "It turns plain‑English questions into schema‑aware SQL that you can read, edit, and run, instead of hiding logic behind a chatbot.",
+      "Browser-based SQL workspace with live MySQL connections and server-side SQLite, SQL and CSV uploads.",
+      "Turns plain-English questions into schema-aware SQL, executes queries and displays results.",
       "It gives you developer‑friendly tools like a schema browser, ER diagrams, history, and bookmarks around that AI‑generated SQL.",
-      "This lets developers and analysts move much faster on real data while still staying in full control of every query they execute."
+      "Configurable Gemini, OpenAI and OpenRouter provider support."
     ],
     techStack: {
       Frontend: [
@@ -60,11 +63,12 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 2,
     name: "Sentira",
+    structuredData: { category: "Media analysis" },
     tags: [
-      "Subtext Analysis", "Emotional Flux Mapping", "Fact-Checking", "Bias Detection", "Narrative Understanding"
+      "Video Analysis", "Sentiment Timelines", "Bias Analysis", "Experimental Trend Insights", "PDF Reports"
     ],
     description:
-      "Sentira decodes video, audio, and text to reveal subtext, emotions, and truth, turning passive viewing into active insight.",
+      "Browser-based video analysis workspace using Gemini for transcripts, sentiment timelines, character and bias analysis, experimental trend insights and PDF reports.",
     href: "https://sentira-io.vercel.app/",
     imageFolder: "Sentira1",
     previewImage: "IMG1.png",
@@ -80,21 +84,18 @@ export const PROJECTS: ProjectItem[] = [
       "AI-generated content is hard to distinguish."
     ],
     solution: [
-      "Real-time sentiment analysis (1-second granularity).",
-      "Fact-Checking engine with Google Search grounding.",
-      "Bias detection with neural risk vectors.",
-      "Trend analysis and virality scoring.",
-      "AI content detection.",
+      "Video transcripts and sentiment timelines using Gemini.",
+      "Character and bias analysis.",
+      "Experimental trend insights and heuristic virality scoring.",
       "PDF report generation.",
     ],
     techStack: {
       Frontend: [
-        "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion", "Recharts", "Clerk"
+        "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion", "Recharts", "Clerk", "jsPDF"
       ],
       Backend: [
         "FastAPI", "Google Gemini AI", "OpenCV", "pytubefix", "Uvicorn"
       ],
-      Database: ["PostgreSQL"]
 }
   },
   //ID 3

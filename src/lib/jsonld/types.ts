@@ -138,10 +138,10 @@ export type SoftwareApplicationSchema = SchemaBase & {
   "@type": "SoftwareApplication";
   "@id": string;
   name: string;
-  url: string;
+  url?: string;
   description: string;
-  applicationCategory: string;
-  operatingSystem: string;
+  applicationCategory?: string;
+  operatingSystem?: string;
   featureList?: string;
   softwareRequirements?: string;
   screenshot?: string;
@@ -188,6 +188,7 @@ export type WebPageSchema = SchemaBase & {
   inLanguage?: string;
   about?: IdRef;
   mainEntity?: IdRef;
+  relatedLink?: string;
   breadcrumb?: BreadcrumbListSchema;
 };
 
