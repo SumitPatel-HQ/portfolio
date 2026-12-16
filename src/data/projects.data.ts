@@ -102,9 +102,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 3,
     name: "Rosey",
+    // Built by a team of four, including Sumit Patel as a contributing creator.
+    structuredData: { category: "Sales outreach" },
     tags: ["Lead Generation","Sales Outreach","CRM Dashboard","Workflow Automation","AI-Powered Enrichment"],
     description:
-      "A comprehensive sales outreach platform that automates lead generation, multi-channel communication, AI-powered enrichment, and workflow management with an integrated CRM dashboard for tracking and optimizing campaigns.",
+      "Browser-based B2B outreach workspace for finding and enriching leads, building Gmail and WhatsApp campaign workflows, generating personalized messages with Gemini, and tracking campaign activity.",
     href: "https://rosey-workflow.vercel.app/",
     imageFolder: "Rosey1",
     previewImage: "IMG1.png",
@@ -122,17 +124,17 @@ export const PROJECTS: ProjectItem[] = [
     solution: [
       "Visual Workflow Builder — Drag-and-drop Email + WhatsApp campaign sequences.",
       "AI Content Generation — Gemini writes personalized emails and messages per lead.",
-      "Lead Enrichment — Auto-enriches leads with pain points and talking points from the web.",
-      "Smart Reply Detection — Auto-stops follow-ups and drafts AI replies on inbound messages.",
-      "Compliance Engine — Unsubscribe handling, CAN-SPAM footers, and sender warm-up.",
-      "Analytics Dashboard — Real-time health scores, reply rates, and deliverability tracking."
+      "Lead Discovery and Enrichment — Tavily lead search, Jina website retrieval and optional Exa research for personalization hooks.",
+      "Reply Handling — Workflow-based reply checks and conditional automatic email replies using product and campaign context.",
+      "Outreach Controls — Unsubscribe handling, suppression checks, configurable mailing-address footers, warm-up schedules and sending limits.",
+      "Campaign Analytics — Periodically refreshed campaign activity, reply rates, recorded deliverability events and heuristic health scores."
     ],
     techStack: {
       Frontend: [
         "Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Clerk", "GSAP", "React Flow", "Recharts"
       ],
       Backend: [
-        "Node.js Worker (polling loop)", "Gmail API (googleapis)", "whiskeysockets/baileys", "Gemini API (openai SDK)"
+        "Node.js Worker (polling loop)", "Gmail API (googleapis)", "@whiskeysockets/baileys", "Gemini API (openai SDK)", "Tavily", "Exa", "Jina Reader"
       ],
       Database: ["Supabase (PostgreSQL)"]
     }

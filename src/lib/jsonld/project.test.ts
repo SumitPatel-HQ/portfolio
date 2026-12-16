@@ -4,7 +4,7 @@ import { PROJECTS } from "@/data/projects.data";
 import { buildProjectGraph, serializeJsonLd } from "./index";
 
 test("approved projects link their page, application, creator and breadcrumb hierarchy", () => {
-  for (const slug of ["querycraft", "sentira"]) {
+  for (const slug of ["querycraft", "sentira", "rosey"]) {
     const project = PROJECTS.find((p) => p.name.toLowerCase() === slug)!;
     const graph = buildProjectGraph(project)!;
     const [page, software] = graph["@graph"];
@@ -20,7 +20,7 @@ test("approved projects link their page, application, creator and breadcrumb hie
     ]);
     ok(!("codeRepository" in software));
   }
-  equal(buildProjectGraph(PROJECTS[2]), null);
+  equal(buildProjectGraph(PROJECTS[3]), null);
 });
 
 test("omits missing optional facts and safely preserves adversarial project text", () => {
