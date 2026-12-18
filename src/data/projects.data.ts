@@ -143,9 +143,10 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 4,
     name: "ImaginaLab",
-    tags: ["personal gallery", "wallpaper collection", "image browser", "ImageKit-backed content", "protected gallery"],
+    structuredData: { category: "Image gallery" },
+    tags: ["personal gallery", "wallpaper collection", "image browser", "ImageKit-backed content", "progressive loading"],
     description:
-      "A modern image vault for organizing and displaying photos with optimized loading.",
+      "Browser-based personal image gallery with ImageKit delivery, responsive masonry and grid layouts, filename search, progressive loading and swipe-enabled image viewing.",
     href: "https://imaginalab.vercel.app/",
     imageFolder: "ImaginaLab",
     previewImage: "IMG1.png",
@@ -155,16 +156,16 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/SumitPatel-HQ/ImaginaLab",
     problem: [],
     solution: [
-      "Displays images from ImageKit CDN in a masonry grid layout.",
-      "Security features: blocks right-click, screenshots, DevTools, and screen recording.",
+      "Displays images from ImageKit CDN in responsive masonry and grid layouts.",
+      "Filename search, grid density controls and gallery shuffling.",
       "Smooth animations with GSAP and Framer Motion.",
-      "Immersive fullscreen image viewer with swipe gestures.",
-      "Adaptive image quality based on network speed.",
-      "Virtualized rendering for handling large collections."
+      "Full-window image viewer with swipe navigation.",
+      "Device- and connection-aware image transformation utilities.",
+      "Progressive image loading with infinite scrolling."
     ],
     techStack: {
       Frontend: [
-        "React 19", "Vite 8", "TypeScript 5","Tailwind CSS v4", "GSAP", "Framer Motion", "ImageKit.io"
+        "React 19", "Vite 8", "TypeScript 6","Tailwind CSS v4", "GSAP", "Framer Motion", "ImageKit.io"
       ]
     }
   },
