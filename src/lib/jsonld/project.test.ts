@@ -4,7 +4,7 @@ import { PROJECTS } from "@/data/projects.data";
 import { buildProjectGraph, serializeJsonLd } from "./index";
 
 test("approved projects link their page, application, creator and breadcrumb hierarchy", () => {
-  for (const slug of ["querycraft", "sentira", "rosey", "imaginalab"]) {
+  for (const slug of ["querycraft", "sentira", "rosey", "imaginalab", "fixit"]) {
     const project = PROJECTS.find((p) => p.name.toLowerCase() === slug)!;
     const graph = buildProjectGraph(project)!;
     const [page, software] = graph["@graph"];
@@ -20,7 +20,11 @@ test("approved projects link their page, application, creator and breadcrumb hie
     ]);
     ok(!("codeRepository" in software));
   }
-  equal(buildProjectGraph(PROJECTS[4]), null);
+});
+
+test("omits the project graph when owner approval is absent", () => {
+  const project = { ...PROJECTS[0], structuredData: undefined };
+  equal(buildProjectGraph(project), null);
 });
 
 test("omits missing optional facts and safely preserves adversarial project text", () => {

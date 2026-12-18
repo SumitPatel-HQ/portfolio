@@ -173,9 +173,10 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 5,
     name: "FixIt",
-    tags: ["AR Repair", "Multi-Device", "Visual Fix", "Voice Guidance", "Safety Check","AI Troubleshooting"],
+    structuredData: { category: "Electronics troubleshooting" },
+    tags: ["AI Troubleshooting", "Electronics Repair", "Component Overlays", "Voice Guidance", "Safety Checks"],
     description:
-      "AI-powered visual troubleshooting platform that lets users snap a photo of a broken device and receive step‑by‑step repair guidance, AR component overlays, safety checks, and voice‑enabled instructions.",
+      "Browser-based AI troubleshooting for electronic devices. Take or upload a photo, describe the issue, and get step-by-step guidance.",
     href: "https://fixit-lens.vercel.app/",
     imageFolder: "Fixit",
     previewImage: "IMG1.png",
@@ -190,18 +191,19 @@ export const PROJECTS: ProjectItem[] = [
       "Generic search results don't flag safety risks like electrical shock or fire hazards.",
     ],
     solution: [
-      "AI-powered web app: upload a photo of a broken device + describe the problem → get a step-by-step fix using AI Models",
-      "AR overlays pinpoint exact component locations on the image, with safety override system that auto-blocks DIY repairs for critical hazards",
-      "Web grounding fetches official manufacturer docs and community solutions in real-time."
+      "Take or upload a device photo and describe the issue to get AI-generated troubleshooting steps.",
+      "Component overlays highlight relevant parts on the device photo.",
+      "Safety warnings can replace DIY steps when the app flags a critical hazard.",
+      "Gemini uses Google Search to ground guidance when relevant.",
+      "Supported browsers offer voice input and spoken instructions."
     ],
     techStack: {
       Frontend: [
         "Next.js 16", "React 19", "TypeScript 5", "Tailwind CSS 4", "Framer Motion", "Clerk"
       ],
       Backend: [
-        "FastAPI", "Uvicorn", "google-genai", "Pillow", "NumPy", "httpx"
-      ],
-      Database: ["SQLite", "SQLAlchemy"]
+        "FastAPI", "Uvicorn", "Google Gen AI SDK", "Pillow", "NumPy", "HTTPX"
+      ]
     }
   },
   /*{
