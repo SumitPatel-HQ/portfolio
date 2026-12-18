@@ -162,8 +162,12 @@ export type ItemListSchema = SchemaBase & {
   itemListElement: {
     "@type": "ListItem";
     position: number;
-    name: string;
-    url: string;
+    item: IdRef & {
+      "@type": "ItemPage";
+      name: string;
+      url: string;
+      mainEntity: IdRef;
+    };
   }[];
 };
 

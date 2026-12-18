@@ -1,5 +1,6 @@
 import { PROJECTS } from "@/data/projects.data";
 import { fetchImagesForProject } from "@/lib/imagekit-server";
+import { buildProjectsCollectionGraph, serializeJsonLd } from "@/lib/jsonld";
 import { ProjectsPageClient, ProjectWithImages } from "./ProjectsPageClient";
 import { MobileProjectsPage } from "@/components/mobile/projects/MobileProjectsPage";
 import { OG_IMAGES, buildOgMetadata, buildTwitterMetadata } from "@/lib/seo";
@@ -25,6 +26,7 @@ export const metadata = {
 export const revalidate = 3600;
 
 export default async function ProjectsPage() {
+  const collectionGraph = buildProjectsCollectionGraph(PROJECTS);
   // Fetch all images for all projects at build time (Next.js will cache these)
   const projectsWithImages: ProjectWithImages[] = await Promise.all(
     PROJECTS.map(async (project) => {
@@ -38,9 +40,12 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <div className="hidden md:block">
-        <ProjectsPageClient projects={projectsWithImages} />
-      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionGraph) }} />
+      {projectsWithImages.length > 0 && (
+        <div className="hidden md:block">
+          <ProjectsPageClient projects={projectsWithImages} />
+        </div>
+      )}
       <div className="block md:hidden">
         <MobileProjectsPage projects={projectsWithImages} />
       </div>

@@ -57,7 +57,7 @@ export type {
 // ── Schema Builders ───────────────────────────────────────────────────────────
 
 export { buildPersonSchema } from "./person";
-export { buildProjectGraph, buildBreadcrumbSchema } from "./project";
+export { buildProjectGraph, buildProjectsCollectionGraph, buildBreadcrumbSchema } from "./project";
 export { buildWebsiteSchema } from "./website";
 export { buildEducationSchemas, buildVcetSchema, buildMumbaiUniSchema } from "./education";
 export { buildContactPointSchemas } from "./contact";
