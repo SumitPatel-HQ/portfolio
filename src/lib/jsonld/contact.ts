@@ -4,7 +4,7 @@
  * Builds ContactPoint schema objects for the global entity graph.
  *
  * Data source: src/data/socialLinks.ts
- * Consumed by: person.ts (contactPoint) and buildGlobalGraph()
+ * Consumed by: buildGlobalGraph() (Person.contactPoint references its @id)
  *
  * Rules:
  * - No hardcoded personal data. All values come from socialLinks.ts.
@@ -27,17 +27,16 @@ function buildEmailContactPoint(): ContactPointSchema {
   return {
     "@type": "ContactPoint",
     "@id": ENTITY_IDS.CONTACTPOINT_EMAIL,
-    contactType: "customer support",
     email,
     availableLanguage: "en",
-    areaServed: "Worldwide",
   };
 }
 
 /**
- * Returns the ContactPoint schemas for use in the global entity graph and
- * the Person schema's contactPoint array. Phone is intentionally omitted
- * (its socialLinks entry is commented out to avoid spam calls).
+ * Returns the ContactPoint schemas for the global entity graph.
+ * Person.contactPoint references the email node by @id.
+ * Phone is intentionally omitted (its socialLinks entry is commented out to
+ * avoid spam calls).
  */
 export function buildContactPointSchemas(): ContactPointSchema[] {
   return [buildEmailContactPoint()];

@@ -12,28 +12,27 @@
  */
 
 export const ENTITY_IDS = {
-  // ── Primary Entities ─────────────────────────────────────────────────
+  // ── Primary Entities
   PERSON:  "https://sumitvpatel.dev/#person",
   WEBSITE: "https://sumitvpatel.dev/#website",
 
-  // ── Reserved Page Entities (not emitted by the global graph) ───────────
+  // ── Reserved Page Entities (not emitted by the global graph)
   WEBPAGE_HOME:        "https://sumitvpatel.dev/#webpage-home",
   WEBPAGE_ABOUT:       "https://sumitvpatel.dev/about#webpage",
   COLLECTION_PROJECTS: "https://sumitvpatel.dev/projects#collection",
   ITEMLIST_PROJECTS:   "https://sumitvpatel.dev/projects#itemlist",
   WEBPAGE_CONTACT:     "https://sumitvpatel.dev/contact#webpage",
 
-  // ── Education ─────────────────────────────────────────────────────────
+  // ── Education
   EDUCATION_VCET:        "https://sumitvpatel.dev/#education-vcet",
-  EDUCATION_MUMBAI_UNI:  "https://sumitvpatel.dev/#education-mumbai-uni",
 
-  // ── Contact ───────────────────────────────────────────────────────────
+  // ── Contact
   CONTACTPOINT_EMAIL: "https://sumitvpatel.dev/contact/#contactpoint-email",
 
-  // ── Location ──────────────────────────────────────────────────────────
+  // ── Location
   PLACE_VIRAR: "https://sumitvpatel.dev/#place-virar",
 
-  // ── Documents ─────────────────────────────────────────────────────────
+  // ── Documents
   RESUME: "https://sumitvpatel.dev/#resume",
 } as const;
 

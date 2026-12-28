@@ -59,7 +59,7 @@ export type {
 export { buildPersonSchema } from "./person";
 export { buildProjectGraph, buildProjectsCollectionGraph, buildBreadcrumbSchema } from "./project";
 export { buildWebsiteSchema } from "./website";
-export { buildEducationSchemas, buildVcetSchema, buildMumbaiUniSchema } from "./education";
+export { buildEducationSchemas, buildVcetSchema } from "./education";
 export { buildContactPointSchemas } from "./contact";
 export { buildPlaceSchema } from "./place";
 export { buildResumeSchema } from "./resume";
@@ -81,14 +81,12 @@ import { withGraph } from "./helpers";
  *   - Person (primary entity)
  *   - WebSite
  *   - CollegeOrUniversity (VCET)
- *   - EducationalOrganization (University of Mumbai)
  *   - ContactPoint (email)
  *   - Place (Virar, Maharashtra, India)
  *   - DigitalDocument (Resume)
  *
  * The root layout renders this graph in the initial HTML of its pages.
- * Person includes a contact description that shares its @id with a top-level
- * graph node. Other links between graph nodes use @id references.
+ * Links between graph nodes use @id references.
  */
 export function buildGlobalGraph(): {
   "@context": "https://schema.org";

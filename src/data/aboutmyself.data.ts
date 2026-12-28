@@ -42,7 +42,7 @@ export const AboutMe: AboutMe = {
    headLine1: "I build scalable web systems.",
    headLine2: "Full Stack Developer focused on performance, clean architecture, and real-world usability.",
    Buidling: "Real-time voice dictation for Windows",
-   Exploring: "Andriod Development / AI/ML",
+   Exploring: "Android Development / AI/ML",
    ProjectNum: "5",
    Available: "Available for work",
    Skills: [

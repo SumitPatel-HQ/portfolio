@@ -46,11 +46,9 @@ export type PlaceSchema = SchemaBase & {
 export type ContactPointSchema = SchemaBase & {
   "@type": "ContactPoint";
   "@id": string;
-  contactType: string;
   email?: string;
   telephone?: string;
   availableLanguage: string;
-  areaServed: string;
 };
 
 export type EducationalOrganizationSchema = SchemaBase & {
@@ -58,7 +56,7 @@ export type EducationalOrganizationSchema = SchemaBase & {
   "@id": string;
   name: string;
   url?: string;
-  address?: Pick<PostalAddressSchema, "addressCountry">;
+  address?: Pick<PostalAddressSchema, "@type" | "addressCountry">;
 };
 
 /** Reserved for a future verified credential. Current study uses Person.affiliation. */
@@ -103,7 +101,7 @@ export type PersonSchema = SchemaBase & {
   knowsAbout?: string[];
   affiliation?: IdRef;
   homeLocation?: PlaceSchema | IdRef;
-  contactPoint?: ContactPointSchema[];
+  contactPoint?: (ContactPointSchema | IdRef)[];
   subjectOf?: DigitalDocumentSchema | IdRef;
 };
 
