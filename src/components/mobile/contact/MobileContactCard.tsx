@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 export function MobileContactCard() {
   return (
     <section className="flex flex-col px-5 pt-12 pb-4 mt-auto">
-      <div className="w-full h-[1px] bg-white/10 mb-10"></div>
+      <div className="w-full h-[1px] bg-white/5 mb-10"></div>
       
       <div className="flex flex-col gap-6">
         <motion.div
@@ -24,7 +24,7 @@ export function MobileContactCard() {
             Let&apos;s talk.
           </h3>
           <p className="text-base text-[#8E8E8E] leading-relaxed">
-            I design and build clean, high-impact digital experiences for modern products. If you have an idea worth shipping, I'd love to hear it.
+            I design and build clean, high-impact digital experiences for modern products. If you have an idea worth shipping, I&apos;d love to hear it.
           </p>
         </motion.div>
 
@@ -37,11 +37,11 @@ export function MobileContactCard() {
         >
           <Link
             href="/contact"
-            className="group flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-accent/20 border border-white/4 text-background font-bold tracking-wide uppercase text-sm active:scale-[0.98] transition-transform"
+            className="group flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-accent/20 border border-white/4 text-foreground font-bold tracking-wide uppercase text-sm active:scale-[0.98] transition-transform"
           >
             Contact Now
             <div className="w-8 h-8 rounded-full bg-transparent flex items-center justify-center group-active:scale-95 transition-transform">
-              <ArrowUpRight size={24} className="text-foreground-secondary group-active:text-foreground transition-colors" />
+              <ArrowUpRight size={24} />
             </div>
           </Link>
         </motion.div>

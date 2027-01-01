@@ -25,7 +25,7 @@ export function Footer() {
               <button
                 key={item.label}
                 onClick={openModal}
-                className="hover:text-primary transition-colors bg-transparent border-none p-0 cursor-pointer text-sm font-normal text-white/50 md:text-base md:font-medium lg:text-sm lg:font-normal lg:text-white/50"
+                className="hover:text-white/70 transition-colors bg-transparent border-none p-0 cursor-pointer text-sm font-normal text-white/50 md:text-base md:font-medium lg:text-sm lg:font-normal lg:text-white/50"
               >
                 {item.label}
               </button>
@@ -33,7 +33,7 @@ export function Footer() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="hover:text-primary transition-colors md:text-base md:font-medium md:text-white/80 lg:text-sm lg:font-normal lg:text-white/50"
+                className="hover:text-white/70 transition-colors md:text-base md:font-medium md:text-white/80 lg:text-sm lg:font-normal lg:text-white/50"
               >
                 {item.label}
               </Link>

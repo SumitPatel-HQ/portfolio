@@ -15,8 +15,9 @@ import LogoLoop, { LogoItem } from "@/components/ui/LogoRail";
 import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiDocker, SiPython, SiFastapi, SiVercel, SiGit, SiGithub, SiSupabase, SiGooglecloud, SiN8N } from 'react-icons/si';
 import { FileText, FolderClosed } from "lucide-react";
 import ScrollReveal from "@/components/ui/scroll-reveal";
-import { AboutMe } from "@/data/aboutmyself.data";
+import { AboutMe, currentEducationProgram } from "@/data/aboutmyself.data";
 
+const [education] = AboutMe.EducationDetail;
 
 const techLogos = [
   { node: <SiReact />, title: "React" },
@@ -423,18 +424,46 @@ export function AboutPageClient() {
                 >
                   Education
                 </ScrollReveal>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:flex-nowrap">
+                  <ScrollReveal
+                    as="p"
+                    textClassName="text-base md:text-xl lg:text-base text-foreground font-medium"
+                    trigger={transitionReady}
+                    staggerDelay={0.015}
+                    delay={0.5}
+                    size="none"
+                    variant="none"
+                    align="none"
+                    containerClassName="!my-0 min-w-0"
+                  >
+                    {currentEducationProgram}
+                  </ScrollReveal>
+                  <ScrollReveal
+                    as="p"
+                    textClassName="whitespace-nowrap text-sm font-normal leading-5 text-[#A0A0A0]"
+                    trigger={transitionReady}
+                    staggerDelay={0.015}
+                    delay={0.515}
+                    size="none"
+                    variant="none"
+                    align="none"
+                    containerClassName="!my-0 shrink-0"
+                  >
+                    {education.status}
+                  </ScrollReveal>
+                </div>
                 <ScrollReveal
                   as="p"
-                  textClassName="text-base md:text-xl lg:text-base text-foreground font-medium"
+                  textClassName="text-sm font-normal leading-5 text-[#A0A0A0]"
                   trigger={transitionReady}
                   staggerDelay={0.015}
-                  delay={0.5}
+                  delay={0.525}
                   size="none"
                   variant="none"
                   align="none"
                   containerClassName="!my-0"
                 >
-                  {AboutMe.Education}
+                  {education.college}
                 </ScrollReveal>
               </div>
 

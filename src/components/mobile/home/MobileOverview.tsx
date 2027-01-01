@@ -7,10 +7,7 @@ import { useIntro } from "@/context/IntroContext";
 import LogoLoop, { LogoItem } from "@/components/ui/LogoRail";
 import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiDocker, SiPython, SiFastapi, SiVercel, SiGit, SiGithub, SiSupabase, SiGooglecloud, SiN8N } from 'react-icons/si';
 
-const highlights = [
-  { label: "Projects Shipped", value: `${AboutMe.ProjectNum}+` },
-  { label: "Education", value: `${AboutMe.EducationShort}` },
-];
+const [education] = AboutMe.EducationDetail;
 
 const techLogos = [
   { node: <SiReact />, title: "React" },
@@ -110,15 +107,15 @@ export function MobileOverview() {
 
         <div className="flex flex-col gap-8">
           <div className="grid grid-cols-2 gap-4">
-            {highlights.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col gap-1"
-              >
-                <span className="text-sm font-medium text-[#A0A0A0] leading-tight">{item.label}</span>
-                <span className="text-2xl font-bold tracking-light text-foreground">{item.value}</span>
-              </div>
-            ))}
+            <div className="flex flex-col gap-1">
+              <span className="text-sm font-medium text-[#A0A0A0] leading-tight">Projects Shipped</span>
+              <span className="text-2xl font-bold tracking-light text-foreground">{`${AboutMe.ProjectNum}+`}</span>
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className="text-sm font-medium text-[#A0A0A0] leading-tight">Education</span>
+              <span className="text-2xl font-bold tracking-light text-foreground">{education.shortLabel}</span>
+              <p className="text-xs leading-tight text-[#A0A0A0]">{`${education.status}, ${education.collegeShort}`}</p>
+            </div>
           </div>
 
           <div className="flex flex-col gap-y-3 w-full">

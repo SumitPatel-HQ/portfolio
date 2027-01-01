@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { PROJECTS } from "@/data/projects.data";
+import { buildProjectGraph, serializeJsonLd } from "@/lib/jsonld";
 import { fetchImagesForProject } from "@/lib/imagekit-server";
 import { MobileProjectDetailLayout } from "@/components/mobile/projects/MobileProjectDetailLayout";
 import { ProjectsPageClient, ProjectWithImages } from "../ProjectsPageClient";
@@ -52,6 +53,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   }
 
   const project = PROJECTS[projectIndex];
+  const projectGraph = buildProjectGraph(project);
 
   // Fetch images for the single project (mobile detail view)
   const images = await fetchImagesForProject(project.imageFolder);
@@ -73,6 +75,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
+      {projectGraph && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectGraph) }} />
+      )}
       <div className="hidden md:block">
         <ProjectsPageClient projects={projectsWithImages} initialName={decodedName} />
       </div>

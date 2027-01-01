@@ -14,6 +14,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { MobileBottomNav } from "@/components/mobile/MobileBottomNav";
 import { SITE_URL } from "@/lib/seo";
+import { buildGlobalGraph, serializeJsonLd } from "@/lib/jsonld";
 
 // Load Inter font with CSS variables
 const inter = Inter({
@@ -60,6 +61,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased min-h-screen flex flex-col bg-background text-foreground`}>
+        {/* Render the global entity graph in the initial HTML for pages using this layout. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildGlobalGraph()) }}
+        />
         <LenisProvider>
           <GSAPProvider>
             <ToastProvider>
