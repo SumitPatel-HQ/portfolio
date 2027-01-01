@@ -55,7 +55,11 @@ export function MobileContactPage() {
               key={contact.id}
               href={contact.href}
               target={contact.label !== "Email" ? "_blank" : undefined}
-              rel={contact.label !== "Email" ? "noopener noreferrer" : undefined}
+              rel={
+                contact.label !== "Email"
+                  ? [contact.rel, "noopener", "noreferrer"].filter(Boolean).join(" ")
+                  : undefined
+              }
               className={`flex items-center justify-between py-5 group transition-colors active:opacity-70 ${index !== primaryContacts.length - 1 ? "border-b border-white/5" : ""
                 }`}
             >
@@ -98,7 +102,7 @@ export function MobileContactPage() {
                   key={social.id}
                   href={social.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={[social.rel, "noopener", "noreferrer"].filter(Boolean).join(" ")}
                   aria-label={social.ariaLabel}
                   className="group flex items-center gap-2.5 text-muted-custom hover:text-foreground transition-colors active:scale-95"
                 >
